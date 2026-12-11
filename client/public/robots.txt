@@ -1,0 +1,10 @@
+﻿User-agent: *
+Allow: /
+Disallow: /a/
+Disallow: /f/
+Disallow: /admin-login
+Disallow: /forgot-password
+Disallow: /reset-password/
+Disallow: /payment/status
+
+Sitemap: https://www.nextvalid.top/sitemap.xml

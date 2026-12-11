@@ -445,7 +445,7 @@ function Services() {
             {ROWS.map(({ icon: Icon, title, desc, body }, i) => {
               const o = open === i;
               return (
-                <div key={title} style={{ borderColor: D_BORDER }}>
+                <article key={title} style={{ borderColor: D_BORDER }}>
                   <button onClick={() => setOpen(o ? -1 : i)} aria-expanded={o} className="flex w-full items-center gap-4 px-5 py-4 text-left transition-colors hover:bg-brand-soft sm:px-6">
                     <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border" style={{ borderColor: A("44"), background: A("1A") }}><Icon className="h-[18px] w-[18px]" style={{ color: ACCENT_2 }} /></span>
                     <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold" style={{ color: D_TEXT }}>{title}</span><span className="block truncate text-[12.5px]" style={{ color: D_TEXT_SOFT }}>{desc}</span></span>
@@ -458,7 +458,7 @@ function Services() {
                       </motion.div>
                     )}
                   </AnimatePresence>
-                </div>
+                </article>
               );
             })}
           </div>
@@ -649,7 +649,7 @@ function Audience() {
         <Heading title="Made for one account or one hundred" />
         <Reveal className="mt-8 flex justify-center"><Seg id="vl-aud" options={Object.keys(AUD)} value={a} onChange={setA} /></Reveal>
         <AnimatePresence mode="wait">
-          <motion.div key={a} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}
+          <motion.article key={a} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}
             className="mt-8 grid overflow-hidden rounded-[28px] border md:grid-cols-[1.2fr_1fr]" style={{ borderColor: D_BORDER, background: D_SURFACE }}>
             <ul className="space-y-4 p-8">
               {d.pts.map((p) => (
@@ -664,7 +664,7 @@ function Audience() {
               <p className="text-[44px] font-extrabold leading-none">{d.big}</p>
               <Link to="/signup" className="mt-6 inline-flex items-center gap-2 rounded-2xl px-5 py-3 text-[13px] font-bold text-white" style={{ background: ACCENT }}>{d.cta}<ArrowRight className="h-4 w-4" /></Link>
             </div>
-          </motion.div>
+          </motion.article>
         </AnimatePresence>
       </div>
     </section>
@@ -718,7 +718,7 @@ function FAQ() {
           {FAQS.map((f, i) => {
             const o = open === i;
             return (
-              <motion.div layout key={f.q} className="rounded-2xl border px-6" style={{ borderColor: o ? ACCENT : D_BORDER, background: D_SURFACE }}>
+              <motion.article layout key={f.q} className="rounded-2xl border px-6" style={{ borderColor: o ? ACCENT : D_BORDER, background: D_SURFACE }}>
                 <button onClick={() => setOpen(o ? -1 : i)} className="flex w-full items-center justify-between py-5 text-left" aria-expanded={o}>
                   <span className="text-[15px] font-semibold" style={{ color: D_TEXT }}>{f.q}</span>
                   {o ? <Minus className="h-4 w-4" style={{ color: ACCENT_2 }} /> : <Plus className="h-4 w-4" style={{ color: D_TEXT_SOFT }} />}
@@ -727,7 +727,7 @@ function FAQ() {
                   {o && <motion.p initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25 }}
                     className="overflow-hidden text-[14px] leading-relaxed" style={{ color: D_TEXT_SOFT }}><span className="block pb-5">{f.a}</span></motion.p>}
                 </AnimatePresence>
-              </motion.div>
+              </motion.article>
             );
           })}
         </div>
@@ -774,10 +774,10 @@ function Footer() {
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div><Logo /><p className="mt-4 max-w-xs text-[13.5px] leading-relaxed" style={{ color: D_TEXT_SOFT }}>Verified virtual numbers and social media growth for individuals and businesses.</p></div>
         {cols.map((c) => (
-          <div key={c.t}><h4 className="text-[11px] font-bold tracking-[0.2em]" style={{ color: D_TEXT_DIM }}>{c.t.toUpperCase()}</h4>
+          <nav key={c.t} aria-label={`${c.t} links`}><h4 className="text-[11px] font-bold tracking-[0.2em]" style={{ color: D_TEXT_DIM }}>{c.t.toUpperCase()}</h4>
             <ul className="mt-4 space-y-3">{c.l.map(([l, h]) => (
               <li key={l}>{h.startsWith("#") ? <a href={h} className="text-[13.5px] transition-colors hover:text-brand-text" style={{ color: D_TEXT_SOFT }}>{l}</a> : <Link to={h} className="text-[13.5px] transition-colors hover:text-brand-text" style={{ color: D_TEXT_SOFT }}>{l}</Link>}</li>
-            ))}</ul></div>
+            ))}</ul></nav>
         ))}
       </div>
       <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 border-t px-5 py-5 text-[12.5px] sm:flex-row" style={{ color: D_TEXT_DIM, borderColor: D_BORDER }}>
@@ -798,15 +798,17 @@ export default function ValidLoginMarketplace() {
       <div style={{ ...F, scrollBehavior: "smooth", background: D_BG, color: D_TEXT }}>
         <motion.div className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left" style={{ scaleX: bar, background: ACCENT_2 }} />
         <Navbar />
-        <Hero />
-        <Services />
-        <How />
-        <Numbers />
-        <Coverage />
-        <Audience />
-        <Stories />
-        <FAQ />
-        <CTA />
+        <main id="main-content">
+          <Hero />
+          <Services />
+          <How />
+          <Numbers />
+          <Coverage />
+          <Audience />
+          <Stories />
+          <FAQ />
+          <CTA />
+        </main>
         <Footer />
       </div>
     </MotionConfig>
